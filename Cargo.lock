@@ -1975,7 +1975,7 @@ dependencies = [
 
 [[package]]
 name = "filmcraft-avcintra"
-version = "0.9.0"
+version = "0.20.1"
 dependencies = [
  "filmcraft-bitstream",
  "rayon",
@@ -2158,6 +2158,7 @@ dependencies = [
  "craft-audio",
  "filmcraft-apv",
  "filmcraft-audio-dsp",
+ "filmcraft-avcintra",
  "filmcraft-codecs",
  "filmcraft-color",
  "filmcraft-dnx",
@@ -2167,6 +2168,7 @@ dependencies = [
  "filmcraft-isobmff",
  "filmcraft-media",
  "filmcraft-mp3enc",
+ "filmcraft-mpeg2enc",
  "filmcraft-mxf",
  "filmcraft-project",
  "filmcraft-prores",
@@ -2345,7 +2347,7 @@ dependencies = [
 
 [[package]]
 name = "filmcraft-mpeg2enc"
-version = "0.9.0"
+version = "0.20.1"
 dependencies = [
  "filmcraft-bitstream",
  "filmcraft-mpeg2v",
