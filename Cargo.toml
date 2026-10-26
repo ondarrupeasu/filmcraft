@@ -35,6 +35,7 @@ filmcraft-av1 = { path = "crates/av1" }
 filmcraft-mp3enc = { path = "crates/mp3enc" }
 filmcraft-h264enc = { path = "crates/h264enc" }
 filmcraft-avcintra = { path = "crates/avcintra" }
+filmcraft-mpeg2enc = { path = "crates/mpeg2enc" }
 filmcraft-audio-dsp = { path = "crates/audio-dsp" }
 filmcraft-frame = { path = "crates/frame" }
 filmcraft-media = { path = "crates/media" }
@@ -120,6 +121,9 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.filmcraft-avcintra]
+opt-level = 3
+
+[profile.dev.package.filmcraft-mpeg2enc]
 opt-level = 3
 
 [profile.dev.package.filmcraft-hevc]
