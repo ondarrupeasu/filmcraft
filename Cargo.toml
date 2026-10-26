@@ -25,6 +25,7 @@ filmcraft-isobmff = { path = "crates/isobmff" }
 filmcraft-matroska = { path = "crates/matroska" }
 filmcraft-cfb = { path = "crates/cfb" }
 filmcraft-dng = { path = "crates/dng" }
+filmcraft-mpeg2enc = { path = "crates/mpeg2enc" }
 filmcraft-avcintra = { path = "crates/avcintra" }
 filmcraft-audio-dsp = { path = "crates/audio-dsp" }
 filmcraft-frame = { path = "crates/frame" }
@@ -137,6 +138,9 @@ debug = "line-tables-only"
 
 # Codec hot loops: debug-build tests (RFC/oracle vectors) are minutes slower below opt-level 3.
 [profile.dev.package.filmcraft-avcintra]
+opt-level = 3
+
+[profile.dev.package.filmcraft-mpeg2enc]
 opt-level = 3
 
 [profile.dev.package.filmcraft-dng]
