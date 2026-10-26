@@ -20,6 +20,7 @@ mod audio_out;
 mod job;
 mod mix_store;
 mod mp3_out;
+mod broadcast;
 mod mxf_out;
 mod pace;
 mod pcm;

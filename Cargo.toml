@@ -194,3 +194,9 @@ unset_env = ["FILMCRAFT_REQUIRE_WINRES", "CRAFT_FONTS_REQUIRED"]
 # whose main thread has 8 MiB. The UI integration tests need the same.
 set_env = { RUST_MIN_STACK = "8388608" }
 
+
+# MontageR's fork: craft-libs' media, video and audio with our changes (branch montager/media-0.21).
+[patch."https://github.com/storytold/craft-libs"]
+craft-media = { git = "https://github.com/ondarrupeasu/craft-libs", rev = "2f8a669e60cd0380c116817d5912db0448ca4b06" }
+craft-video = { git = "https://github.com/ondarrupeasu/craft-libs", rev = "2f8a669e60cd0380c116817d5912db0448ca4b06" }
+craft-audio = { git = "https://github.com/ondarrupeasu/craft-libs", rev = "2f8a669e60cd0380c116817d5912db0448ca4b06" }
