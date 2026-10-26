@@ -34,6 +34,7 @@ filmcraft-dng = { path = "crates/dng" }
 filmcraft-av1 = { path = "crates/av1" }
 filmcraft-mp3enc = { path = "crates/mp3enc" }
 filmcraft-h264enc = { path = "crates/h264enc" }
+filmcraft-avcintra = { path = "crates/avcintra" }
 filmcraft-audio-dsp = { path = "crates/audio-dsp" }
 filmcraft-frame = { path = "crates/frame" }
 filmcraft-media = { path = "crates/media" }
@@ -116,6 +117,9 @@ debug = "line-tables-only"
 opt-level = 3
 
 [profile.dev.package.filmcraft-h264enc]
+opt-level = 3
+
+[profile.dev.package.filmcraft-avcintra]
 opt-level = 3
 
 [profile.dev.package.filmcraft-hevc]
