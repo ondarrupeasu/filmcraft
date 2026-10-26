@@ -2909,6 +2909,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "filmcraft-avcintra"
+version = "0.21.1"
+dependencies = [
+ "filmcraft-bitstream",
+ "rayon",
+]
+
+[[package]]
 name = "filmcraft-bitstream"
 version = "0.21.1"
 dependencies = [
