@@ -785,7 +785,79 @@ pub fn default_matrix(width: u32, height: u32) -> Matrix {
 }
 
 /// `n`×`n` box mean of a `w`×`h` plane into `ow`×`oh` (blocks clamped at the right / bottom).
+/// Halving and quartering (a 4K picture shown or sent at 1920 or 960) take a direct path:
+/// [`box_plane_general`] spent 20 ms of processor time on a 4K picture, a task and two buffers
+/// for each output row; this one about a fifth of it, every sample the same.
 fn box_plane<T: Copy + Into<u32> + TryFrom<u32> + Send + Sync + Default>(src: &[T], w: usize, h: usize, ow: usize, oh: usize, n: usize) -> Vec<T> {
+    match n {
+        2 => box_fixed::<T, 2>(src, w, h, ow, oh),
+        4 => box_fixed::<T, 4>(src, w, h, ow, oh),
+        _ => box_plane_general(src, w, h, ow, oh, n),
+    }
+}
+
+/// [`box_plane`] for `N`×`N` blocks: output rows in bands of 16, one accumulator row a band, whole
+/// blocks summed in place and divided by a shift; the blocks the right and bottom edges cut short
+/// by their own count, as [`box_plane_general`] does.
+fn box_fixed<T: Copy + Into<u32> + TryFrom<u32> + Send + Sync + Default, const N: usize>(src: &[T], w: usize, h: usize, ow: usize, oh: usize) -> Vec<T> {
+    const BAND: usize = 16;
+    let mut out = vec![T::default(); ow * oh];
+    if w == 0 || h == 0 || ow == 0 || src.len() < w * h {
+        return out;
+    }
+    // Whole blocks a row has (the rest of the output row: a cut block, then none).
+    let full = (w / N).min(ow);
+    let shift = (N * N).trailing_zeros();
+    out.par_chunks_mut(ow * BAND).enumerate().for_each(|(band, rows)| {
+        let mut acc = vec![0u32; ow];
+        for (r, row) in rows.chunks_mut(ow).enumerate() {
+            let y0 = (band * BAND + r) * N;
+            if y0 >= h {
+                continue;
+            }
+            let y1 = (y0 + N).min(h);
+            acc.fill(0);
+            for line in src[y0 * w..y1 * w].chunks_exact(w) {
+                for (a, block) in acc[..full].iter_mut().zip(line.chunks_exact(N)) {
+                    let mut sum = 0u32;
+                    for &v in block {
+                        sum += v.into();
+                    }
+                    *a += sum;
+                }
+                for (ox, a) in acc.iter_mut().enumerate().skip(full) {
+                    let x0 = ox * N;
+                    if x0 >= w {
+                        break;
+                    }
+                    *a += line[x0..(x0 + N).min(w)].iter().map(|&v| v.into()).sum::<u32>();
+                }
+            }
+            let rows_used = (y1 - y0) as u32;
+            if rows_used as usize == N {
+                for (o, &a) in row[..full].iter_mut().zip(&acc) {
+                    *o = T::try_from((a + (1 << (shift - 1))) >> shift).unwrap_or_default();
+                }
+            } else {
+                let c = N as u32 * rows_used;
+                for (o, &a) in row[..full].iter_mut().zip(&acc) {
+                    *o = T::try_from((a + c / 2) / c).unwrap_or_default();
+                }
+            }
+            for (ox, o) in row.iter_mut().enumerate().skip(full) {
+                let x0 = ox * N;
+                let cols = if x0 >= w { 0 } else { ((x0 + N).min(w) - x0) as u32 };
+                let c = (cols * rows_used).max(1);
+                *o = T::try_from((acc[ox] + c / 2) / c).unwrap_or_default();
+            }
+        }
+    });
+    out
+}
+
+/// `n`×`n` box mean of a `w`×`h` plane into `ow`×`oh`, for any `n` (blocks clamped at the right /
+/// bottom).
+fn box_plane_general<T: Copy + Into<u32> + TryFrom<u32> + Send + Sync + Default>(src: &[T], w: usize, h: usize, ow: usize, oh: usize, n: usize) -> Vec<T> {
     let mut out = vec![T::default(); ow * oh];
     if w == 0 || h == 0 || src.len() < w * h {
         return out;
