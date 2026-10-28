@@ -565,13 +565,13 @@ fn noise<T: TryFrom<u32> + Default>(n: usize, max: u32, seed: u32) -> Vec<T> {
         .collect()
 }
 
-/// Halving and quartering by the direct path give what the general one gives, sample for
+/// Halving, thirding and quartering by the direct path give what the general one gives, sample for
 /// sample: 8 and 16 bits, even and odd sizes, planes narrower than a block.
 #[test]
 fn the_direct_box_path_matches_the_general_one() {
     let sizes = [(1, 1), (2, 2), (3, 1), (1, 5), (5, 3), (7, 9), (8, 8), (15, 17), (16, 16), (33, 31), (130, 77), (1921, 37)];
     for (k, &(w, h)) in sizes.iter().enumerate() {
-        for n in [2usize, 4] {
+        for n in [2usize, 3, 4] {
             // as box_decimated sizes a luma plane, and a 4:2:0 chroma plane of it
             let (ow, oh) = ((w / n).max(1), (h / n).max(1));
             let (cw, ch, ocw, och) = (w.div_ceil(2), h.div_ceil(2), ow.div_ceil(2), oh.div_ceil(2));
@@ -587,15 +587,15 @@ fn the_direct_box_path_matches_the_general_one() {
     }
 }
 
-/// `box_decimated` by 2 and 4 of 4:2:0, 4:2:2 and 4:4:4 pictures, 8 and 10 bits: each plane
+/// `box_decimated` by 2, 3 and 4 of 4:2:0, 4:2:2 and 4:4:4 pictures, 8 and 10 bits: each plane
 /// as the general path makes it.
 #[test]
-fn box_decimated_by_two_and_four_is_unchanged() {
+fn box_decimated_by_two_three_and_four_is_unchanged() {
     use super::{Chroma, PixelData, VideoFrame};
     use std::sync::Arc;
     for chroma in [Chroma::C420, Chroma::C422, Chroma::C444] {
         for &(w, h) in &[(64usize, 36usize), (67, 39), (3840 / 8, 2160 / 8)] {
-            for n in [2usize, 4] {
+            for n in [2usize, 3, 4] {
                 let (sx, sy) = chroma.shifts();
                 let (cw, ch) = (w.div_ceil(1 << sx), h.div_ceil(1 << sy));
                 let (ow, oh) = ((w / n).max(1), (h / n).max(1));
