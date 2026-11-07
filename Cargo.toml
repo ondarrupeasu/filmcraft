@@ -25,6 +25,7 @@ filmcraft-isobmff = { path = "crates/isobmff" }
 filmcraft-matroska = { path = "crates/matroska" }
 filmcraft-cfb = { path = "crates/cfb" }
 filmcraft-dng = { path = "crates/dng" }
+filmcraft-mpeg4v = { path = "crates/mpeg4v" }
 filmcraft-mpeg2enc = { path = "crates/mpeg2enc" }
 filmcraft-avcintra = { path = "crates/avcintra" }
 filmcraft-audio-dsp = { path = "crates/audio-dsp" }
@@ -141,6 +142,9 @@ debug = "line-tables-only"
 opt-level = 3
 
 [profile.dev.package.filmcraft-mpeg2enc]
+opt-level = 3
+
+[profile.dev.package.filmcraft-mpeg4v]
 opt-level = 3
 
 [profile.dev.package.filmcraft-dng]

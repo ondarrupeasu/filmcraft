@@ -2977,6 +2977,7 @@ dependencies = [
  "filmcraft-isobmff",
  "filmcraft-matroska",
  "filmcraft-media",
+ "filmcraft-mpeg4v",
  "filmcraft-testkit",
  "filmcraft-time",
  "image",
@@ -3239,6 +3240,14 @@ dependencies = [
  "craft-video",
  "filmcraft-bitstream",
  "rayon",
+]
+
+[[package]]
+name = "filmcraft-mpeg4v"
+version = "0.21.1"
+dependencies = [
+ "filmcraft-testkit",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
