@@ -43,6 +43,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("cfb", 0),
     ("mpegts", 0),
     ("mpeg2v", 0),
+    ("mpeg4v", 0),
     ("riff", 0),
     ("h264", 0),
     ("h264enc", 0),
