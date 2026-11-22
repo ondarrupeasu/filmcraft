@@ -496,7 +496,7 @@ impl ExportSettings {
         }
         let sample_format = self.audio.sample_format();
         if (self.has_audio() || self.format.is_audio_only())
-            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Mp3)
+            && !matches!(self.audio_codec(), AudioCodec::Aac | AudioCodec::Mp3 | AudioCodec::Ac3)
             && !self.supports_sample_format(sample_format)
         {
             let codec = if self.audio_codec() == AudioCodec::Flac { "FLAC" } else { self.format.label() };

@@ -4,7 +4,7 @@ use super::convert::{
 use super::format::{ColorSignal, DEFAULT_CRF, ExportSettings, Format, H264Pass};
 use super::registry::{AudioEncoder, EncodedPacket, EncoderFrame, PrepareAhead, VideoEncoder};
 use super::stats::{Stage, timed};
-use super::{BitrateMode, ExportError, FrameRate, H264Profile, Result, SampleEntry, SampleFormat};
+use super::{AudioCodec, BitrateMode, ExportError, FrameRate, H264Profile, Result, SampleEntry, SampleFormat};
 use std::sync::{Arc, Mutex, PoisonError};
 
 #[path = "mjpeg.rs"]
@@ -116,6 +116,9 @@ impl AudioEncoder for FlacAudio {
 }
 
 pub(crate) fn aac_factory(_format: Format, sample_rate: u32, channels: u32, s: &ExportSettings) -> Option<Result<Box<dyn AudioEncoder>>> {
+    if s.audio_codec() != AudioCodec::Aac {
+        return None;
+    }
     // AAC caps a frame at 6144 bits per channel (ISO/IEC 14496-3 §4.5.3.2): 6 bits per sample, so
     // 264.6 kbps for stereo at 22.05 kHz; a higher setting is capped instead of refused
     let max = (6 * sample_rate as u64 * channels.max(1) as u64).min(u32::MAX as u64) as u32;
