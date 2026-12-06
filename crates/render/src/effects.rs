@@ -115,8 +115,24 @@ fn median_radius(radius: f32, px_scale: f32, longest_side: usize) -> isize {
     r.round().clamp(0.0, cap) as isize
 }
 
+/// Effects of another kind, applied by the application that registered them (MontageR's OpenFX
+/// plug-ins): true when it took the effect. Called before FilmCraft's own.
+pub type External = fn(&mut Image, &EffectInstance, &FxCtx) -> bool;
+
+static EXTERNAL: std::sync::OnceLock<External> = std::sync::OnceLock::new();
+
+/// Register the application's effects (once).
+pub fn set_external(f: External) {
+    let _ = EXTERNAL.set(f);
+}
+
 pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx) {
     if !e.enabled || img.w == 0 || img.h == 0 {
+        return;
+    }
+    if let Some(f) = EXTERNAL.get()
+        && f(img, e, cx)
+    {
         return;
     }
     if crate::vfx::apply(img, e, cx) {
