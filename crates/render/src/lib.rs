@@ -360,7 +360,7 @@ fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick
         working: seq.settings.color.working,
     };
     let ss = &seq.settings;
-    for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic)) {
+    for e in item.effects.iter().filter(|e| e.processes()) {
         // no `env` here: a burn-in's Feet + Frames / Frames format comes as the sequence time in
         // the `timecode` string
         match vfx::film_time_format(e) {
@@ -619,7 +619,7 @@ pub(crate) fn item_layer_ex(
             frame_rate: seq.settings.frame_rate.as_f64(),
             working: seq.settings.color.working,
         };
-        for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic) && !filmcraft_project::graphic::is_layer(e)) {
+        for e in item.effects.iter().filter(|e| e.processes() && !filmcraft_project::graphic::is_layer(e)) {
             if filmcraft_media::cancel::cancelled() {
                 return None;
             }

@@ -124,6 +124,11 @@ impl EffectInstance {
     pub fn def(&self) -> Option<&'static EffectDef> {
         find_effect(&self.effect)
     }
+    /// Does it process the picture (not an intrinsic)? An id FilmCraft does not know does too:
+    /// an application's own effect (`filmcraft_render::effects::set_external`) draws it.
+    pub fn processes(&self) -> bool {
+        self.def().is_none_or(|d| !d.intrinsic)
+    }
     pub fn param(&self, id: &str) -> Option<&Param> {
         self.params.get(id)
     }
