@@ -1,4 +1,4 @@
-// The code lists of ITU-T H.262 Annex B, as in FilmCraft's MPEG-2 decoder (`filmcraft-mpeg2v`):
+// The code lists of ITU-T H.262 Annex B, as in the MPEG-2 decoder (`craft_video::mpeg2`):
 // (code, value); DCT values are `run | level << 6`, or EOB / ESCAPE.
 
 const fn rl(run: i16, level: i16) -> i16 {

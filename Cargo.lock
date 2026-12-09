@@ -3233,6 +3233,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "filmcraft-mpeg2enc"
+version = "0.21.1"
+dependencies = [
+ "craft-video",
+ "filmcraft-bitstream",
+ "rayon",
+]
+
+[[package]]
 name = "filmcraft-platform"
 version = "0.21.1"
 dependencies = [

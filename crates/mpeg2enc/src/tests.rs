@@ -64,7 +64,7 @@ fn our_decoder_reads_it_back() {
     let total: usize = packets.iter().map(|p| p.data.len()).sum();
     let mbps = total as f64 * 8.0 * 25.0 / frames.len() as f64 / 1e6;
     eprintln!("{mbps:.2} Mbit/s; sizes {:?}", packets.iter().map(|p| p.data.len() / 1000).collect::<Vec<_>>());
-    let mut dec = filmcraft_mpeg2v::Decoder::new();
+    let mut dec = craft_video::mpeg2::Decoder::new();
     let mut pics = Vec::new();
     for p in &packets {
         pics.extend(dec.decode(&p.data, p.display as i64).expect("decodes"));

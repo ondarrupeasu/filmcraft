@@ -18,4 +18,4 @@ filmcraft-bitstream = { workspace = true }
 rayon = { workspace = true, optional = true }
 
 [dev-dependencies]
-filmcraft-mpeg2v = { workspace = true }
+craft-video = { workspace = true }
